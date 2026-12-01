@@ -5,7 +5,7 @@
 
 # Base images: pinned, at least two weeks old when chosen; Node as in CI and devcontainer.
 # Written out in FROM, so Dependabot can update them (.github/dependabot.yml).
-FROM node:26.12.0-bookworm-slim AS frontend
+FROM node:26.13.0-bookworm-slim AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
