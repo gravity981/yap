@@ -22,7 +22,7 @@ dependencies = [
     "httpx2>=2.15,<3",
     # LLM providers for reviews (REV-14) and key encryption (REV-15). Upper bounds keep
     # releases younger than two weeks out; raise them deliberately.
-    "anthropic>=1.15.0,<1.16",
+    "anthropic>=2.9.0,<2.10",
     "openai>=3.35.0,<3.35.1",
     "google-genai>=2.33.0,<2.34",
     "cryptography>=50.0.2,<51",
