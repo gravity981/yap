@@ -5,7 +5,7 @@
 
 # Base images: pinned, at least two weeks old when chosen; Node as in CI and devcontainer.
 # Written out in FROM, so Dependabot can update them (.github/dependabot.yml).
-FROM node:26.12.0-bookworm-slim AS frontend
+FROM node:26.15.0-bookworm-slim AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -18,7 +18,7 @@ ARG APP_VERSION
 RUN APP_VERSION="${APP_VERSION}" npm run build \
     && node scripts/third-party-licenses.mjs dist/third-party-licenses.txt
 
-FROM python:3.14.7-slim-bookworm
+FROM python:3.15.2-slim-bookworm
 LABEL org.opencontainers.image.title="yap" \
       org.opencontainers.image.description="Investment strategy management: theses, policies, portfolios, rebalancing" \
       org.opencontainers.image.source="https://github.com/gravity981/yap"
